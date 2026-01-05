@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dee gan na ouan💗</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mitr', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #e0c3fc 50%, #d4e4f7 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 2.5em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .title-blue {
+            color: #4dd4d8;
+        }
+
+        .title-yellow {
+            color: #ffd700;
+        }
+
+        .heart-container {
+            position: relative;
+            margin: 40px auto;
+            width: 200px;
+            height: 200px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .heart {
+            width: 200px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff6bc5 0%, #ff85d4 50%, #ffa0e0 100%);
+            position: relative;
+            transform: rotate(-45deg);
+            border-radius: 50px;
+            box-shadow: 0 20px 40px rgba(255, 107, 197, 0.4);
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            width: 200px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff6bc5 0%, #ff85d4 50%, #ffa0e0 100%);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -90px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 90px;
+            top: 0;
+        }
+
+        .highlight {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            top: 30px;
+            left: 40px;
+            transform: rotate(45deg);
+        }
+
+        .small-highlight {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: 70px;
+            left: 110px;
+            transform: rotate(45deg);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6bc5, #ff85d4);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Mitr', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(255, 107, 197, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255, 107, 197, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            margin: 0 auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #ff6bc5;
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        .modal-subtitle {
+            font-size: 0.95em;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff6bc5;
+            border: 2px solid #ff6bc5;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6bc5;
+            color: white;
+        }
+
+        .confession-box {
+            background: #ffc0e5;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1em;
+            color: #444;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        /* Jigsaw Puzzle Styles */
+        .puzzle-container {
+            margin: 20px auto;
+            max-width: 450px;
+        }
+
+        .puzzle-info {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+            background: #ff6bc5;
+            padding: 3px;
+            border-radius: 15px;
+            max-width: 350px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(255, 107, 197, 0.3);
+        }
+
+        .puzzle-tile {
+            aspect-ratio: 1;
+            background-size: 300% 300%;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .puzzle-tile:hover {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        .puzzle-tile.empty {
+            background: rgba(255, 255, 255, 0.3);
+            cursor: default;
+        }
+
+        .puzzle-tile.empty:hover {
+            transform: none;
+            opacity: 1;
+        }
+
+        .moves-counter {
+            font-size: 1em;
+            color: #ff6bc5;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .puzzle-complete-msg {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .puzzle-complete-msg.show {
+            display: block;
+            animation: bounceIn 0.5s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .tiktok-logo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tiktok-icon {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .quiz-option {
+            width: 100%;
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #ff6bc5;
+            border-radius: 12px;
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.1em;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background: #fff0f6;
+            transform: translateX(5px);
+        }
+
+        .quiz-option:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 2em;
+            }
+            
+            .heart-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .heart {
+                width: 150px;
+                height: 135px;
+            }
+            
+            .heart:before,
+            .heart:after {
+                width: 150px;
+                height: 135px;
+            }
+            
+            .heart:before {
+                top: -67px;
+            }
+            
+            .heart:after {
+                left: 67px;
+            }
+
+            .puzzle-grid {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Initial Heart -->
+        <div id="page1" class="page active">
+            <div class="title">
+                <div class="title-blue">ดีกันนะอ้วน</div>
+                <br>
+
+            </div>
+            
+            <div class="heart-container">
+                <div class="heart">
+                    <div class="highlight"></div>
+                    <div class="small-highlight"></div>
+                </div>
+            </div>
+
+            <div class="subtitle">ลองเปิดดูหน่อยนะ</div>
+            <button class="btn" onclick="showPage2()">เปิดดู</button>
+        </div>
+
+        <!-- Page 2: Confirmation -->
+        <div id="page2" class="page">
+
+            <div class="modal">
+                <div class="modal-title"></div>
+                <div class="modal-text">
+                    วันนี้เค้ามีอะไรอยากบอกอ้วนหน่อย<br>
+                    อ้วนเปิดอ่านหน่อยนะ
+                </div>
+                <button class="btn" onclick="showPage3()">เปิดดูหน่อยได้ม้ย</button>
+                <br>ใช้เวลาไม่นานเลยเปิดอ่านหน่อยนะอ้วน
+            </div>
+        </div>
+
+        <!-- Page 3: Long Message -->
+        <div id="page3" class="page">
+
+
+            <div class="modal">
+                <div class="modal-title">เค้ารักอ้วนนะ</div>
+                <div class="modal-text">มีเรื่องที่เค้าอยากบอกอ้วน...</div>
+                <div class="modal-subtitle">อ้วนค่อยๆอ่านช้าๆนะ เค้าตั้งใจพิมพ์ทุกคำเลย</div>
+                
+                <div class="confession-box">
+                    เค้ารู้ดีว่าเค้าที่ผ่านมาแย่มากๆจนทำให้อ้วนรู้แย่รู้เสียใจและผิดหวังกับเค้าทุกครั้งเลยจนอ้วนเริ่มรู้สึกไม่ดีกับเค้าตลอด บางครั้งเค้าทำตัวเหมือนไม่ใส่ใจอ้วนเลยแต่จริงๆเค้าใส่ใจอ้วนจริงๆนะ เค้าผิดเองที่เค้าคิดไม่ได้ ไม่ใช่เค้าไม่ใส่ใจอ้วนนะเค้าใส่ใจอ้วนมากๆ เค้าไม่ได้จะปล่อยผ่านหรืออะไรเลย เค้าผิดกับอ้วนเองจริงๆที่เค้าทำตัวเหมือนนิ่งเฉย แต่จริงๆแล้วเค้าไม่ได้อ่านจริงๆ เค้าจะปรับตัวให้ดีกว่านี้อ้วนอย่าพึ่งเบื่อเค้าเลยนะ เค้ามันแย่เองแต่เค้าไม่คิดจะยอมแพ้หลังจากที่เค้าทำพลาดหรอกนะ เค้าจะพยายามให้มากขึ้นเพื่ออ้วน อ้วนอย่าพึ่งเบื่อเค้าเลยนะหลายๆเรื่องเค้าพลาดเค้าคิดไม่ได้บ่อยเกินจนทำให้อ้วนรู้สึกผิดหวังกับเค้า เค้าไม่ได้สมบูรณ์แบบเรื่องความรักเลยจริงๆที่ผ่านมา แต่เค้ารักอ้วนมากเค้าอยากพยายามปรับตัวให้ดีขึ้นเพื่ออ้วนให้ได้ ไม่ว่าจะมากหรือน้อยแค่ไหนเค้าก็จะทำให้ได้อาจจะมีทะเลาะอีกบ้างเค้าขอโทษจริงๆ แต่เค้าไม่มีเจตนาแย่ๆใส่อ้วนเลยจริงๆนะ เค้าแค่โง่เกินไปจริงๆอ้วน เค้าอยากขอโทษและขอให้อ้วนกลับมาดีกับเค้า ให้เค้าได้พัฒนาตัวเองเพื่ออ้วนต่อเถอะนะเค้าอยากให้อ้วนมีความสุขกับเค้า เค้ารักอ้วนมากๆรักอ้วนที่สุดเลยนะ 💗
+                </div>
+
+                <button class="btn" onclick="showPage4()">หน้าถัดไป</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Jigsaw Puzzle -->
+        <div id="page4" class="page">
+
+            <div class="modal">
+                <div class="modal-title">ค่อย ๆ ต่อความรู้สึกของเรา</div>
+                <div class="puzzle-info">
+                    แตะชิ้นส่วน 2 ชิ้นเพื่อสลับตำแหน่ง<br>
+                    เพื่อมาเห็นภาพความสำคัญของเรา
+                </div>
+
+                <div class="puzzle-container">
+                    <div class="puzzle-grid" id="puzzleGrid"></div>
+                    <div class="moves-counter">เคลื่อนแล้ว: <span id="moveCount">0</span> ครั้ง</div>
+                </div>
+
+                <div class="puzzle-complete-msg" id="puzzleComplete">
+                    <div class="modal-text">เก่งมากเลยอ้วน 🎉</div>
+                    <button class="btn" onclick="showPage5()">หน้าถัดไป</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Quiz -->
+        <div id="page5" class="page">
+            <div class="modal" style="max-width: 500px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div style="background: #ff6bc5; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+                        ข้อ <span id="quizNumber">1</span>/5
+                    </div>
+                </div>
+
+                <div style="border: 2px dashed #ff6bc5; border-radius: 15px; padding: 25px; background: rgba(255, 255, 255, 0.5);">
+                    <div id="quizQuestion" style="font-size: 1.3em; font-weight: 600; color: #333; margin-bottom: 20px; text-align: center;">
+                    </div>
+
+                    <div id="quizOptions" style="display: flex; flex-direction: column; gap: 12px;">
+                    </div>
+
+                    <button class="btn" id="quizNextBtn" onclick="nextQuiz()" style="margin-top: 20px; display: none;">
+                        หน้าถัดไป
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Flower Gift -->
+        <div id="page6" class="page">
+            <div class="title">
+                <div class="title-blue">ให้ดอกไม้</div>
+                <div class="title-yellow">แทนคำขอโทษ</div>
+            </div>
+
+            <div style="margin: 40px 0;">
+                <img src="Gemini_Generated_Image_had7ohhad7ohhad7 (1).png" 
+                     alt="Flower" style="width: 200px; height: 250px; filter: drop-shadow(0 10px 30px rgba(255, 107, 197, 0.4));">
+            </div>
+
+            <div class="subtitle">ดอกไม้นี้ แทนคำขอโทษจากเค้า</div>
+            <button class="btn" onclick="showPage7()">รับดอกไม้</button>
+        </div>
+
+        <!-- Page 7: Final Message -->
+        <div id="page7" class="page">
+            <div class="title">
+                <div class="title-blue">ถึงอ้วน</div>
+                <div class="title-yellow">ที่รักของเค้า</div>
+            </div>
+
+            <div class="modal">
+                <div style="font-size: 3em; margin: 20px 0;">❤️</div>
+                <div class="modal-text" style="font-size: 1.2em;">
+                    เค้าอยากขอคืนดีกับอ้วน<br>
+                    อ้วนมาดีกับเค้านะ เค้าไม่ได้กดดัน<br>
+                    ไม่ได้เร่งอ้วน แค่อยากให้อ้วนรู้ว่า<br>
+                    เค้ายังแคร์อ้วนอยู่นะ แมวดุของเค้า
+                </div>
+
+                <button class="btn" onclick="location.reload()">ดีกันน้าอ้วน</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Pages Navigation
+        function showPage1() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page1').classList.add('active');
+        }
+
+        function showPage2() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function showPage3() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page3').classList.add('active');
+        }
+
+        function showPage4() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page4').classList.add('active');
+            initPuzzle();
+        }
+
+        function showPage5() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page5').classList.add('active');
+            startQuiz();
+        }
+
+        function showPage6() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page6').classList.add('active');
+        }
+
+        function showPage7() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page7').classList.add('active');
+        }
+
+        // Quiz System
+        const quizData = [
+            {
+                question: "เจอกันครั้งแรกที่ไหน?",
+                options: ["ห้องประชุมในวิทลัย", "ไดอาน่า", "เซนทรัล", "หน้าห้องน้ำ"],
+                correct: 0
+            },
+            {
+                question: "คุยกันในแชทครั้งแรกวันที่เท่าไหร่?",
+                options: ["9", "6", "4", "30"],
+                correct: 2
+            },
+            {
+                question: "เราชอบไปหม่ำกันมากสุด?",
+                options: ["มี่เสวีย", "หนังไก่ทอด", "เนสเล่", "ช้อนทอง"],
+                correct: 3
+            },
+            {
+                question: "เราเคาท์ดาวด้วยกันที่ไหน?",
+                options: ["เซนทรัล", "ลานสเก็ตข้างบิ๊กซี", "บ้านอ้วน", "บ้านเค้า"],
+                correct: 1
+            },
+            {
+                question: "วันครบรอบของเราวันที่เท่าไหร่?",
+                options: ["09/12/68", "09/10/69", "09/11/67", "29/09/68"],
+                correct: 0
+            }
+        ];
+
+        let currentQuiz = 0;
+        let selectedAnswer = null;
+
+        function startQuiz() {
+            currentQuiz = 0;
+            selectedAnswer = null;
+            loadQuiz();
+        }
+
+        function loadQuiz() {
+            const quiz = quizData[currentQuiz];
+            document.getElementById('quizNumber').textContent = currentQuiz + 1;
+            document.getElementById('quizQuestion').textContent = quiz.question;
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            
+            quiz.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+            
+            document.getElementById('quizNextBtn').style.display = 'none';
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.quiz-option');
+            const quiz = quizData[currentQuiz];
+            
+            options.forEach((opt, i) => {
+                if (i === quiz.correct) {
+                    opt.style.background = '#4caf50';
+                    opt.style.color = 'white';
+                    opt.style.borderColor = '#4caf50';
+                } else if (i === index && index !== quiz.correct) {
+                    opt.style.background = '#f44336';
+                    opt.style.color = 'white';
+                    opt.style.borderColor = '#f44336';
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            document.getElementById('quizNextBtn').style.display = 'block';
+        }
+
+        function nextQuiz() {
+            currentQuiz++;
+            if (currentQuiz < quizData.length) {
+                loadQuiz();
+            } else {
+                showPage6();
+            }
+        }
+
+        // Jigsaw Puzzle Game
+        let tiles = [];
+        let moves = 0;
+        let selectedTile = null;
+
+        // Use the uploaded couple photo as puzzle background
+        const puzzleImage = '555.jpg';
+
+        function initPuzzle() {
+            tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // All 9 tiles, no empty
+            moves = 0;
+            selectedTile = null;
+            document.getElementById('moveCount').textContent = '0';
+            document.getElementById('puzzleComplete').classList.remove('show');
+            
+            // Shuffle tiles
+            shuffleTiles();
+            renderPuzzle();
+        }
+
+        function shuffleTiles() {
+            // Fisher-Yates shuffle - shuffle all 9 tiles
+            for (let i = tiles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+            }
+            
+            // Make sure puzzle is not already solved
+            if (isPuzzleSolved()) {
+                shuffleTiles();
+            }
+        }
+
+        function renderPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+            
+            tiles.forEach((tileValue, index) => {
+                const tile = document.createElement('div');
+                tile.className = 'puzzle-tile';
+                tile.dataset.index = index;
+                tile.dataset.value = tileValue;
+                
+                // All tiles show image, no empty tile
+                const row = Math.floor(tileValue / 3);
+                const col = tileValue % 3;
+                tile.style.backgroundImage = `url("${puzzleImage}")`;
+                tile.style.backgroundPosition = `${-col * 100}% ${-row * 100}%`;
+                
+                // Add click event to ALL tiles
+                tile.addEventListener('click', () => handleTileClick(index));
+                
+                grid.appendChild(tile);
+            });
+        }
+
+        function handleTileClick(index) {
+            // Allow clicking on any tile
+            
+            if (selectedTile === null) {
+                selectedTile = index;
+                document.querySelector(`[data-index="${index}"]`).style.opacity = '0.6';
+                document.querySelector(`[data-index="${index}"]`).style.border = '3px solid #ffd700';
+            } else {
+                if (selectedTile === index) {
+                    // Deselect
+                    selectedTile = null;
+                    renderPuzzle();
+                } else {
+                    // Swap tiles
+                    [tiles[selectedTile], tiles[index]] = [tiles[index], tiles[selectedTile]];
+                    moves++;
+                    document.getElementById('moveCount').textContent = moves;
+                    selectedTile = null;
+                    renderPuzzle();
+                    
+                    // Check if puzzle is solved
+                    if (isPuzzleSolved()) {
+                        setTimeout(() => {
+                            document.getElementById('puzzleComplete').classList.add('show');
+                        }, 300);
+                    }
+                }
+            }
+        }
+
+        function isPuzzleSolved() {
+            for (let i = 0; i < tiles.length; i++) {
+                if (tiles[i] !== i) return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
